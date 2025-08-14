@@ -12,6 +12,7 @@ import (
 	"time"
 
 	"github.com/syedsohel22/students-api/internal/config"
+	"github.com/syedsohel22/students-api/internal/http/handlers/student"
 )
 
 func main() {
@@ -27,9 +28,7 @@ func main() {
 
 	// setup router
 	router := http.NewServeMux()
-	router.HandleFunc("GET /", func(w http.ResponseWriter, r *http.Request) {
-		w.Write([]byte("welcome to student api"))
-	})
+	router.HandleFunc("GET /api/v1/students", student.New())
 
 	// setup server
 
